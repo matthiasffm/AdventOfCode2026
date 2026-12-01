@@ -1,4 +1,4 @@
-name: build .Net and Rust
+name: build .Net and Typescript
 
 on:
   push:
@@ -35,3 +35,18 @@ jobs:
       working-directory: ./CSharp
       run: dotnet test aoc2026.csproj --no-build --verbosity normal --configuration Release
 
+
+    # typescript ci/cd
+
+    - name: Setup Typescript
+      uses: actions/setup-node@v7
+      with:
+        node-version: 'latest'
+
+    - name: Install Node and Typescript dependencies
+      working-directory: ./Typescript
+      run: npm ci
+
+    - name: Run all Typescript tests
+      working-directory: ./Typescript
+      run: npm test
