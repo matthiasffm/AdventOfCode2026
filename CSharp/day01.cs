@@ -2,7 +2,6 @@ namespace AdventOfCode2026;
 
 using FluentAssertions;
 using NUnit.Framework;
-using System;
 
 /// <summary>
 /// Theme: identifying cargo
@@ -10,7 +9,7 @@ using System;
 [TestFixture]
 public class Day01
 {
-    private static int[] ParseData(IEnumerable<string> idsAsText) => [.. idsAsText.Select(i => int.Parse(i))];
+    private static IEnumerable<int> ParseData(IEnumerable<string> idsAsText) => idsAsText.Select(id => int.Parse(id));
 
     [Test]
     public void TestSamples()
@@ -62,14 +61,11 @@ public class Day01
     //
     // Puzzle ==  What do you get if you multiply together the three IDs which appear most often?
     private static long Puzzle1(IEnumerable<int> ids)
-    {
-        var most3 = ids.GroupBy(i => i)
-                       .Select(g => (Id:(long)g.Key, Count:g.Count()))
-                       .OrderByDescending(g => g.Count)
-                       .Take(3)
-                       .ToArray();
-        return most3[0].Id * most3[1].Id * most3[2].Id;
-    }
+        => ids.GroupBy(id => id)
+              .Select(g => (Id:g.Key, Count:g.Count()))
+              .OrderByDescending(g => g.Count)
+              .Take(3)
+              .Aggregate(1L, (p, next) => p * next.Id);
 
     // You go to help the Elves looking for the remaining three types of things they need: thingamabobs, thingamajigs, and screws. One of the Elves vaguely
     // recalls her grandfather complaining about how he had to walk all the way across the shed every time he needed a thingamajig, thingamabob, or a screw,
@@ -77,12 +73,9 @@ public class Day01
     //
     // Puzzle == What do you get if you multiply together the three IDs which appear least often?
     private static long Puzzle2(IEnumerable<int> ids)
-    {
-        var bottom3 = ids.GroupBy(i => i)
-                         .Select(g => (Id:(long)g.Key, Count:g.Count()))
-                         .OrderBy(g => g.Count)
-                         .Take(3)
-                         .ToArray();
-        return bottom3[0].Id * bottom3[1].Id * bottom3[2].Id;
-    }
+        => ids.GroupBy(id => id)
+              .Select(g => (Id:g.Key, Count:g.Count()))
+              .OrderBy(g => g.Count)
+              .Take(3)
+              .Aggregate(1L, (p, next) => p * next.Id);
 }
