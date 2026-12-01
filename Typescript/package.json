@@ -1,0 +1,14 @@
+{
+  "name": "aoc-2026",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.11",
+    "jest": "^30.4.2",
+    "ts-jest": "^29.4.15"
+  }
+}
