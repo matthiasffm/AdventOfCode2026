@@ -1,4 +1,4 @@
-  // There are sixtypes of things that the Elves need to find and load on the train before it can depart. All of the crates, tanks, boxes, and bins are
+// There are sixtypes of things that the Elves need to find and load on the train before it can depart. All of the crates, tanks, boxes, and bins are
 // labeled with the ID number of the type of thing they contain; the Elves have even found a list of each container's ID number for you to reference.
 // The Elves are specifically searching for 3 item types: the contraptions, gizmos, and apparatuses. They have had no luck searching through the hundreds
 // of crates, but one of the Elves seems to recall that they used to have a lot of apparatuses and gizmos and contraptions. Maybe there's a faster way to
@@ -6,7 +6,7 @@
 //
 // Puzzle ==  What do you get if you multiply together the three IDs which appear most often?
 export function puzzle1(ids: Array<number>) : number {
-    var groupedByCount = ids.reduce((groups, elem) => {
+    const groupedByCount = ids.reduce((groups, elem) => {
         groups.set(elem, 1+ (groups.get(elem) ?? 0));
         return groups;
     }, new Map<number, number>);
@@ -23,7 +23,7 @@ export function puzzle1(ids: Array<number>) : number {
 //
 // Puzzle == What do you get if you multiply together the three IDs which appear least often?
 export function puzzle2(ids: Array<number>) : number {
-    var groupedByCount = ids.reduce((groups, elem) => {
+    const groupedByCount = ids.reduce((groups, elem) => {
         groups.set(elem, 1+ (groups.get(elem) ?? 0));
         return groups;
     }, new Map<number, number>);
