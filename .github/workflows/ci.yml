@@ -1,4 +1,4 @@
-name: build .Net and Typescript
+name: CI .Net and Typescript
 
 on:
   push:
