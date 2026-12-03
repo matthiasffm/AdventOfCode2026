@@ -58,17 +58,13 @@ public class Day03
         var treePos = forest.SelectMany((l, row) => l.Select(col => (col, row))).ToHashSet();
 
         // test for each tree if any of the trees to its right form a square with 2 other trees in the forest
-        // O(trees²) if all trees are in a line, here more like O(trees*log_trees)
+        // O(trees²) if all trees are in a line, here more like O(trees*logtrees)
 
         return forest.Select((treesInRow, row) => (treesInRow, row))
                      .Where(r => r.treesInRow.Length > 1)
-                     .SelectMany(r => RowSegments(forest[r.row]).Select(s => (s.start, s.end, bottomRow: r.row + s.start - s.end)))
-                     .Count(s => treePos.Contains((s.start, s.bottomRow)) && treePos.Contains((s.end, s.bottomRow)));
+                     .SelectMany(r => TreePairs(forest[r.row]).Select(s => (colStart:s.t1, colEnd:s.t2, bottomRow: r.row + s.t2 - s.t1)))
+                     .Count(s => treePos.Contains((s.colStart, s.bottomRow)) && treePos.Contains((s.colEnd, s.bottomRow)));
     }
-
-    // all pairs in a row of a tree t and a tree to the right of t
-    private static IEnumerable<(int start, int end)> RowSegments(IEnumerable<int> row)
-        => row.SkipLast(1).SelectMany((left, idx) => row.Skip(idx + 1).Select(right => (left, right)));
 
     // One of the Elves points out that the local afforestation protocols don't actually require that the trees be planted in a grid-aligned way. The resulting squares might
     // be rotated! 
@@ -78,21 +74,18 @@ public class Day03
     {
         var treePos = forest.SelectMany((l, row) => l.Select(col => (col, row))).ToHashSet();
 
-        // find all col/row offsets in the forest which are square and test every tree if its forms a square with any of that offset
-        // O(trees³) in a worst case
+        // pair all trees with all trees to the right and below and find out if their segment spans a square
+        // is O(tree²) now
 
-        var segmentOffsets = treePos.Variations(treePos)
-                                    .Select(s => (cols:s.Item2.col - s.Item1.col, rows:s.Item2.row - s.Item1.row))
-                                    .GroupBy(s => s)
-                                    .Where(g => g.Count() > 1)
-                                    .Select(g => g.Key)
-                                    .ToHashSet();
+        var treesOrdered = treePos.OrderBy(t => t.row).ThenBy(t => t.col).ToArray();
 
-        var squareOffsets = segmentOffsets.Where(s => s.cols > 0 && s.rows >= 0 && segmentOffsets.Contains((-s.rows, s.cols)))
-                                          .ToHashSet();
-
-        return treePos.Sum(t => squareOffsets.Count(offset => treePos.Contains((t.col + offset.cols,               t.row + offset.rows)) &&
-                                                              treePos.Contains((t.col + offset.cols - offset.rows, t.row + offset.rows + offset.cols)) &&
-                                                              treePos.Contains((t.col - offset.rows,               t.row + offset.cols))));
+        return TreePairs(treesOrdered).Select(tpair => (tpair.t1, tpair.t2, dx:tpair.t2.col - tpair.t1.col, dy:tpair.t2.row - tpair.t1.row))
+                                      .Where(tpair => tpair.dx > 0 && tpair.dy >= 0)
+                                      .Count(tpair => treePos.Contains((tpair.t1.col + tpair.dx - tpair.dy, tpair.t1.row + tpair.dy + tpair.dx)) &&
+                                                      treePos.Contains((tpair.t1.col - tpair.dy,            tpair.t1.row + tpair.dx)));
     }
+
+    // all pairs in a list of trees so that a pair contains all (t1, t2) where t1 is a tree and t2 a tree to the right to t1 in the list
+    private static IEnumerable<(T t1, T t2)> TreePairs<T>(IEnumerable<T> trees)
+        => trees.SkipLast(1).SelectMany((left, idx) => trees.Skip(idx + 1).Select(right => (left, right)));
 }
