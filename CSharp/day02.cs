@@ -92,10 +92,10 @@ public class Day02
         }
 
         return chars['r'] * 6 +
-               chars['v'] * 6 + (chars['v'] > 0 || chars['b'] > 0 || chars['g'] > 0 || chars['y'] > 0 || chars['o'] > 0 ? -1 : 0) + 
-               chars['b'] * 6 + (chars['b'] > 0 || chars['g'] > 0 || chars['y'] > 0 || chars['o'] > 0 ? -1 : 0) + 
-               chars['g'] * 6 + (chars['g'] > 0 || chars['y'] > 0 || chars['o'] > 0 ? -1 : 0) + 
-               chars['y'] * 6 + (chars['y'] > 0 || chars['o'] > 0 ? -1 : 0) + 
-               chars['o'] * 6 + (chars['o'] > 0 ? -1 : 0);
+               chars['v'] * 6 - (chars['v'] + chars['b'] + chars['g'] + chars['y'] + chars['o'] > 0 ? 1 : 0) + 
+               chars['b'] * 6 - (chars['b'] + chars['g'] + chars['y'] + chars['o'] > 0 ? 1 : 0) + 
+               chars['g'] * 6 - (chars['g'] + chars['y'] + chars['o'] > 0 ? 1 : 0) + 
+               chars['y'] * 6 - (chars['y'] + chars['o'] > 0 ? 1 : 0) + 
+               chars['o'] * 6 - (chars['o'] > 0 ? 1 : 0);
     }
 }
