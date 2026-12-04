@@ -3,7 +3,7 @@ import { join } from 'path';
 
 import { puzzle1, puzzle2 } from '../src/day03';
 
-describe('solving day3 (finding squares in the forest)', () => {
+describe('solving day 3 (finding squares in the forest)', () => {
     test('puzzle1 should return the correct number of squares', () => {
         expect(puzzle1(["#...#", ".....", ".....", ".....", "#...#"])).toBe(1);
         expect(puzzle1([".#..#", ".....", ".....", ".#..#", "....."])).toBe(1);
@@ -34,7 +34,7 @@ describe('solving day3 (finding squares in the forest)', () => {
         expect(puzzle1(data)).toBe(377);
     });
 
-    test('puzzle2 should return the correct number of rotated squares for the real AoC fores', () => {
+    test('puzzle2 should return the correct number of rotated squares for the real AoC forest', () => {
         expect(puzzle2(data)).toBe(1773);
     });
 });

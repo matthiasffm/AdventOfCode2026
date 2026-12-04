@@ -3,7 +3,7 @@ import { join } from 'path';
 
 import { puzzle1, puzzle2 } from '../src/day01';
 
-describe('solving day01 (find container cargo)', () => {
+describe('solving day 1 (find container cargo)', () => {
     test('puzzle1 should return the correct product for contraptions, gizmos and apparatuses', () => {
         expect(puzzle1([57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76]))
                 .toBe(76 * 57 * 43);

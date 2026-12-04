@@ -3,7 +3,7 @@ import { join } from 'path';
 
 import { puzzle1, puzzle2 } from '../src/day02';
 
-describe('solving day02 (finding paths for robots)', () => {
+describe('solving day 2 (finding paths for robots)', () => {
     test('puzzle1 should return the correct distance', () => {
         expect(puzzle1("obbvb")).toBe(16);
         expect(puzzle1("roygbv")).toBe(11);
