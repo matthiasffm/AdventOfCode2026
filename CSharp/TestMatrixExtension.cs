@@ -158,4 +158,107 @@ public class TestMatrixExtensions
         int[,] expectedT3 = { { 13, 0, 3 }, { 2, 12, -4 } };
         t3.Should().BeEquivalentTo(expectedT3);
     }
+
+
+    [Test]
+    public void TestGaussianEliminationIsImmutable()
+    {
+        // arrange
+
+        double[,] m = { {  2,  1, -1,   8 },
+                        { -3, -1,  2, -11 },
+                        { -2,  1,  2,  -3 } };
+
+        // act
+
+        var gauss = m.GaussianElimination();
+
+        // assert
+
+        double[,] original = { {  2,  1, -1,   8 },
+                               { -3, -1,  2, -11 },
+                               { -2,  1,  2,  -3 }};
+        m.Should().BeEquivalentTo(original);
+        gauss.Should().NotBeEquivalentTo(original, opt => opt.Using<double>(ctx => ctx.Subject.Should().BeApproximately(ctx.Expectation, 0.000000001d)).WhenTypeIs<double>());
+    }
+
+    [Test]
+    public void TestGaussianElimination3x3()
+    {
+        // arrange
+
+        double[,] m = { {  2,  1, -1,   8 },
+                        { -3, -1,  2, -11 },
+                        { -2,  1,  2,  -3 } };
+
+        // act
+
+        var gauss    = m.GaussianElimination();
+        var solution = m.Solve();
+
+        // assert
+
+        double[,] expectedRes = { { -3d,  -1d,   2d,  -11d },
+                                  { 0d, 5d/3, 2d/3, 13d/3 },
+                                  { 0d,   0d, 1d/5, -1d/5 } };
+        gauss.Should().BeEquivalentTo(expectedRes, opt => opt.Using<double>(ctx => ctx.Subject.Should().BeApproximately(ctx.Expectation, 0.000000001d)).WhenTypeIs<double>());
+
+        double[] expectedSolution = [2, 3, -1];
+        solution.Should().BeEquivalentTo(expectedSolution, opt => opt.Using<double>(ctx => ctx.Subject.Should().BeApproximately(ctx.Expectation, 0.000000001d)).WhenTypeIs<double>());
+    }
+
+    [Test]
+    public void TestGaussianElimination6x6()
+    {
+        // arrange
+
+        double[,] m = { {     1,     0,   0,     0,     0, 0, 10623 },
+                        {     0,     1,  -1,     0,     0, 0,   -91 },
+                        {     0,     0,   0,     1,     0, 0, 10379 },
+                        {     0, -1d/2,   0,     0, -1d/2, 1,     0 },
+                        {     0,     0,   0,     0,     1, 0,  9960 },
+                        { -1d/2,     0,   1, -1d/2,     0, 0,     0 } };
+
+        // act
+
+        var gaus     = m.GaussianElimination();
+        var solution = m.Solve();
+
+        // assert
+
+        double[,] expectedRes = { { 1, 0,  0,     0, 0, 0, 10623  },
+                                  { 0, 1, -1,     0, 0, 0, -91    },
+                                  { 0, 0,  1, -0.5d, 0, 0, 5311.5 },
+                                  { 0, 0,  0,     1, 0, 0, 10379  },
+                                  { 0, 0,  0,     0, 1, 0, 9960   },
+                                  { 0, 0,  0,     0, 0, 1, 10185  } };
+        gaus.Should().BeEquivalentTo(expectedRes, opt => opt.Using<double>(ctx => ctx.Subject.Should().BeApproximately(ctx.Expectation, 0.000000001d)).WhenTypeIs<double>());
+       
+        double[] expectedSolution = [10623, 10410, 10501, 10379, 9960, 10185];
+        solution.Should().BeEquivalentTo(expectedSolution, opt => opt.Using<double>(ctx => ctx.Subject.Should().BeApproximately(ctx.Expectation, 0.000000001d)).WhenTypeIs<double>());
+    }
+
+    [Test]
+    public void TestGaussianEliminationNoSolution()
+    {
+        // arrange
+
+        double[,] m = { { 1,  3,  1,  9 },
+                        { 1,  1, -1,  1 },
+                        { 3, 11,  5, 35 } };
+
+        // act
+
+        var gauss = m.GaussianElimination();
+
+        // assert
+
+        double[,] expectedResult = { { 3d,   11d,    5d,    35d },
+                                     { 0d, -8d/3, -8d/3, -32d/3 },
+                                     { 0d,    0d,    0d,     0d } };
+        gauss.Should().BeEquivalentTo(expectedResult, opt => opt.Using<double>(ctx => ctx.Subject.Should().BeApproximately(ctx.Expectation, 0.000000001d)).WhenTypeIs<double>());
+        // no solution for equations in m => last row in gauss elim matrix is zeroed out
+        gauss[2, 2].Should().Be(0d);
+        gauss[2, 3].Should().Be(0d);
+    }
 }
